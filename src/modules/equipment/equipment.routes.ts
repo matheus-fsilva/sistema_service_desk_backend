@@ -104,7 +104,7 @@ equipmentRoutes.use(authMiddleware);
  */
 equipmentRoutes.get(
   "/",
-  ensureUserRole("N1", "N2", "Admin"),
+  ensureUserRole("Usuario", "N1", "N2", "Admin"),
   validateQuerySchema(searchEquipmentSchema),
   equipmentController.index.bind(equipmentController),
 );
@@ -183,7 +183,7 @@ equipmentRoutes.get(
  */
 equipmentRoutes.get(
   "/:id",
-  ensureUserRole("N1", "N2", "Admin"),
+  ensureUserRole("Usuario", "N1", "N2", "Admin"),
   equipmentController.show.bind(equipmentController),
 );
 // #endregion

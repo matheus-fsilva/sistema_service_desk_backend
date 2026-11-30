@@ -104,7 +104,7 @@ localRoutes.use(authMiddleware);
  */
 localRoutes.get(
   "/",
-  ensureUserRole("N1", "N2", "Admin"),
+  ensureUserRole("Usuario", "N1", "N2", "Admin"),
   validateQuerySchema(searchLocalSchema),
   localController.index.bind(localController),
 );
@@ -183,7 +183,7 @@ localRoutes.get(
  */
 localRoutes.get(
   "/:id",
-  ensureUserRole("N1", "N2", "Admin"),
+  ensureUserRole("Usuario", "N1", "N2", "Admin"),
   localController.show.bind(localController),
 );
 // #endregion
