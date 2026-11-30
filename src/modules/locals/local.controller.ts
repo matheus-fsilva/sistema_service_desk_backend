@@ -32,6 +32,19 @@ class LocalController {
     res.status(200).json(local);
   }
 
+  // Listar equipamentos de um local
+  async equipment(req: Request, res: Response): Promise<void> {
+    const id = parseId(req.params.id);
+
+    const equipment = await localService.equipment(id);
+
+    res.status(200).json({
+      status: "success",
+      message: "Equipamentos listados com sucesso.",
+      data: equipment,
+    });
+  }
+
   // Criar local
   async store(req: Request, res: Response): Promise<void> {
     const local = await localService.store(req.body as CreateLocalDTO);

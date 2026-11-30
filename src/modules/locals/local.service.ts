@@ -55,6 +55,23 @@ class LocalService {
     return this.toResponseDTO(local);
   }
 
+  // Listar equipamentos de um local
+  async equipment(id: number): Promise<Equipment[]> {
+    const local = await this.findEntityById(id);
+
+    const equipment = await database.getRepository(Equipment).find({
+      where: {
+        local: { id: local.id },
+        ativo: true,
+      },
+      order: {
+        id: "ASC",
+      },
+    });
+
+    return equipment;
+  }
+
   // Buscar local por ID (sem padrão de resposta)
   private async findEntityById(id: number): Promise<Local> {
     const local = await this.localRepository.findOneBy({

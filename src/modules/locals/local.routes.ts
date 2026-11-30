@@ -188,6 +188,95 @@ localRoutes.get(
 );
 // #endregion
 
+// #region GET /locals/:id/equipment
+/**
+ * @openapi
+ * /locals/{id}/equipment:
+ *   get:
+ *     tags:
+ *       - Locals
+ *     summary: Listar equipamentos de um local
+ *     description: Retorna os equipamentos ativos vinculados a um local específico.
+ *     operationId: getLocalEquipment
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         description: Identificador único do local.
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *         example: 1
+ *     responses:
+ *       '200':
+ *         description: Equipamentos listados com sucesso.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 status:
+ *                   type: string
+ *                   example: success
+ *                 message:
+ *                   type: string
+ *                   example: Equipamentos listados com sucesso.
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/EquipmentResponse'
+ *       '400':
+ *         description: Identificador inválido.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *             example:
+ *               status: error
+ *               statusCode: 400
+ *               message: ID inválido.
+ *               errors: []
+ *       '401':
+ *         description: Usuário não autenticado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *             example:
+ *               status: error
+ *               statusCode: 401
+ *               message: Usuário não autenticado.
+ *               errors: []
+ *       '403':
+ *         description: Usuário sem permissão para consultar equipamentos.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *             example:
+ *               status: error
+ *               statusCode: 403
+ *               message: Você não possui permissão para realizar esta operação.
+ *               errors: []
+ *       '404':
+ *         description: Local não encontrado.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *             example:
+ *               status: error
+ *               statusCode: 404
+ *               message: Local não encontrado.
+ *               errors: []
+ */
+localRoutes.get(
+  "/:id/equipment",
+  ensureUserRole("Usuario", "N1", "N2", "Admin"),
+  localController.equipment.bind(localController),
+);
+// #endregion
+
 // #region POST /locals
 /**
  * @openapi
