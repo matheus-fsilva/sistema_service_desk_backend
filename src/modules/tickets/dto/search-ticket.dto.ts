@@ -8,7 +8,7 @@ export const searchTicketSchema = searchParamsSchema.extend({
     .min(1, "O título da busca não pode ficar vazio.")
     .optional(),
 
-  tipo: z.enum(["Hardware", "Software"]).optional(),
+  tipo: z.enum(["Hardware", "Software", "Outros"]).optional(),
 
   status: z.enum(["Aberto", "Em andamento", "Fechado", "Cancelado"]).optional(),
 

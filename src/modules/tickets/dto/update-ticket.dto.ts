@@ -14,8 +14,8 @@ export const updateTicketSchema = z
       .optional(),
 
     tipo: z
-      .enum(["Hardware", "Software"], {
-        message: "O tipo deve ser Hardware ou Software.",
+      .enum(["Hardware", "Software", "Outros"], {
+        message: "O tipo deve ser Hardware, Software ou Outros.",
       })
       .optional(),
 

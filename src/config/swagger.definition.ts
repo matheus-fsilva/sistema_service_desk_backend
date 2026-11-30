@@ -439,7 +439,7 @@ export const swaggerDefinition = {
           },
           tipo: {
             type: "string",
-            enum: ["Hardware", "Software"],
+            enum: ["Hardware", "Software", "Outros"],
             example: "Hardware",
           },
           status: {
@@ -483,7 +483,7 @@ export const swaggerDefinition = {
         type: "object",
         description:
           "Para chamados do tipo Hardware, o local é obrigatório. " +
-          "Para Software, o local é opcional. " +
+          "Para Software e outros, o local é opcional. " +
           "Quando informado um equipamento, ele deve pertencer ao local indicado.",
         required: ["titulo", "descricao", "tipo", "prioridade"],
         properties: {
@@ -498,7 +498,7 @@ export const swaggerDefinition = {
           },
           tipo: {
             type: "string",
-            enum: ["Hardware", "Software"],
+            enum: ["Hardware", "Software", "Outros"],
             example: "Hardware",
           },
           prioridade: {
@@ -543,7 +543,7 @@ export const swaggerDefinition = {
           },
           tipo: {
             type: "string",
-            enum: ["Hardware", "Software"],
+            enum: ["Hardware", "Software", "Outros"],
             example: "Hardware",
           },
           prioridade: {

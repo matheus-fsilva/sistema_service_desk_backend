@@ -47,7 +47,7 @@ ticketRoutes.use(authMiddleware);
  *         required: false
  *         schema:
  *           type: string
- *           enum: [Hardware, Software]
+ *           enum: [Hardware, Software, Outros]
  *         description: Tipo do chamado.
  *       - in: query
  *         name: status
@@ -288,7 +288,7 @@ ticketRoutes.get(
  *
  *       Para chamados do tipo Hardware, o local é obrigatório.
  *       O equipamento informado deve pertencer ao local selecionado.
- *       Para chamados do tipo Software, o local é opcional.
+ *       Para chamados do tipo Software e Outros, o local é opcional.
  *     operationId: createTicket
  *     requestBody:
  *       required: true

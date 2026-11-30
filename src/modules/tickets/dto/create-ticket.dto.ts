@@ -9,8 +9,8 @@ export const createTicketSchema = z.object({
 
   descricao: z.string().trim().min(1, "A descrição não pode ficar vazia."),
 
-  tipo: z.enum(["Hardware", "Software"], {
-    message: "O tipo deve ser Hardware ou Software.",
+  tipo: z.enum(["Hardware", "Software", "Outros"], {
+    message: "O tipo deve ser Hardware, Software ou Outros.",
   }),
 
   prioridade: z.enum(["Baixa", "Média", "Alta", "Crítica"], {

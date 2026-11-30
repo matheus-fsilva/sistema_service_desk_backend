@@ -14,7 +14,7 @@ import Local from "../locals/local.entity";
 import Equipment from "../equipment/equipment.entity";
 import TicketComment from "../ticketComments/ticketComment.entity";
 
-export type TicketTipo = "Hardware" | "Software";
+export type TicketTipo = "Hardware" | "Software" | "Outros";
 
 export type TicketStatus = "Aberto" | "Em andamento" | "Fechado" | "Cancelado";
 
